@@ -1,0 +1,238 @@
+/* 전체 레이아웃 기본 */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui,
+    "Noto Sans KR", sans-serif;
+  background-color: #f5f7fb;
+  color: #222;
+}
+
+.app-container {
+  max-width: 1200px;
+  margin: 24px auto;
+  padding: 0 16px;
+}
+
+/* 헤더 영역 */
+.header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  background: #0066d9;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+}
+
+.header-left {
+  flex: 0 0 auto;
+}
+
+.header-center {
+  flex: 1 1 auto;
+}
+
+.header-right {
+  flex: 0 0 auto;
+  display: flex;
+  gap: 8px;
+}
+
+.logo {
+  font-weight: 700;
+  font-size: 18px;
+  color: #ffffff;
+}
+
+/* 검색창 */
+.search-input {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 999px;
+  border: none;
+  outline: none;
+  font-size: 14px;
+}
+
+.search-input::placeholder {
+  color: #9fb8ff;
+}
+
+/* 버튼 공통 */
+.btn {
+  border-radius: 999px;
+  padding: 8px 14px;
+  font-size: 14px;
+  border: none;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.btn-primary {
+  background-color: #ffb800;
+  color: #222;
+  font-weight: 600;
+}
+
+.btn-primary:hover {
+  background-color: #ffcf47;
+}
+
+.btn-outline {
+  background-color: #ffffff;
+  color: #0051aa;
+  border: 1px solid #cfe1ff;
+}
+
+.btn-outline:hover {
+  background-color: #e9f1ff;
+}
+
+/* 메인 2열 레이아웃 */
+.main-content {
+  display: flex;
+  gap: 16px;
+  margin-top: 16px;
+  height: 560px; /* 전체 높이 (스크롤 영역 맞추기용) */
+}
+
+/* 왼쪽 리스트 패널 */
+.list-panel {
+  flex: 0 0 40%;
+  background-color: #ffffff;
+  border-radius: 12px;
+  padding: 8px 0;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.list-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #555;
+}
+
+.news-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  /* 스크롤 영역 */
+  overflow-y: auto;
+  height: 100%;
+}
+
+/* 뉴스 리스트 아이템 (동적 생성용 스타일) */
+.news-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 16px;
+  border-bottom: 1px solid #f3f4f8;
+  cursor: pointer;
+}
+
+.news-item:last-child {
+  border-bottom: none;
+}
+
+.news-item:hover {
+  background-color: #f5f7ff;
+}
+
+.news-item-title {
+  font-size: 14px;
+  line-height: 1.4;
+  margin-right: 8px;
+}
+
+/* 북마크 버튼 */
+.bookmark-btn {
+  border: none;
+  background: none;
+  font-size: 16px;
+  cursor: pointer;
+  color: #c2c7d6;
+}
+
+.bookmark-btn.active {
+  color: #ffb800;
+}
+
+/* 오른쪽 상세 패널 */
+.detail-panel {
+  flex: 1 1 auto;
+  background-color: #ffffff;
+  border-radius: 12px;
+  padding: 16px 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  position: relative;
+  overflow-y: auto;
+}
+
+/* 초기 안내 문구 */
+.detail-placeholder {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  color: #8892aa;
+  font-size: 14px;
+  pointer-events: none;
+}
+
+.detail-emoji {
+  font-size: 24px;
+  display: block;
+  margin-bottom: 8px;
+}
+
+/* 실제 기사 내용 영역 (JS로 채울 곳) */
+.news-detail {
+  /* 처음엔 비어있을 수 있음 */
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.news-detail h2 {
+  font-size: 18px;
+  margin-bottom: 8px;
+}
+
+.news-detail .meta {
+  font-size: 12px;
+  color: #8a8fa3;
+  margin-bottom: 12px;
+}
+
+.news-detail a {
+  color: #0051aa;
+  text-decoration: none;
+}
+
+.news-detail a:hover {
+  text-decoration: underline;
+}
+
+/* 반응형 (좁은 화면에서 세로 정렬) */
+@media (max-width: 900px) {
+  .main-content {
+    flex-direction: column;
+    height: auto;
+  }
+
+  .list-panel {
+    flex: 0 0 auto;
+    max-height: 300px;
+  }
+
+  .detail-panel {
+    min-height: 260px;
+  }
+}
